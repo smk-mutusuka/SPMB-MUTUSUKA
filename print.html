@@ -118,14 +118,15 @@
       var p = d.pendaftaran;
       
       // Siapkan URL Foto
-      var fotoUrl = p.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500' : '';
+      var fotoUrl = '';
+      if (p.foto_file_id) {
+        fotoUrl = 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500';
+      }
       
-      // Siapkan Tag HTML Foto (Menggunakan string concatenation agar anti-error)
-      var fotoHtml = '';
+      // Siapkan Tag HTML Foto
+      var fotoHtml = 'FOTO 3x4';
       if (fotoUrl) {
-        fotoHtml = '<img src="' + fotoUrl + '" alt="Foto" onerror="this.style.display=\'none\'">';
-      } else {
-        fotoHtml = 'FOTO 3x4';
+        fotoHtml = '<img src="' + fotoUrl + '" alt="Foto">';
       }
 
       // Logika Pengambilan Data Orang Tua (Array / Objek)
@@ -155,77 +156,103 @@
         }
       }
 
-      // Render HTML
-      var html = `
-        <!-- KOP SURAT -->
-        <div class="kop">
-          <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/80?text=Logo'">
-          <div class="kop-text">
-            <h2>PANITIA PENERIMAAN MURID BARU</h2>
-            <h1>SMK MUHAMMADIYAH 1 SURAKARTA</h1>
-            <p>Jl. Kahayan 1 Joyotakan Serengan Surakarta 57157</p>
-            <p>Telp. 0271-646940 HP. / 0851 1363 4442</p>
-            <p>Email: smkmutusuka@gmail.com | Website: mutusuka.sch.id</p>
-          </div>
-        </div>
+      // Ambil nilai teks dengan aman
+      var valNama = Utils.escapeHtml(p.nama_lengkap || '-');
+      var valNisn = Utils.escapeHtml(p.nisn || '-');
+      var valNik = Utils.escapeHtml(p.nik || '-');
+      var valTtl = Utils.escapeHtml(p.tempat_lahir || '-') + ', ' + Utils.formatTanggal(p.tanggal_lahir);
+      var valJk = Utils.escapeHtml(p.jenis_kelamin || '-');
+      var valAgama = Utils.escapeHtml(p.agama || '-');
+      var valAlamat = Utils.escapeHtml(p.alamat || '-') + ', RT ' + (p.rt || '-') + ' RW ' + (p.rw || '-') + ', ' + Utils.escapeHtml(p.desa_kelurahan || '-') + ', ' + Utils.escapeHtml(p.kecamatan || '-') + ', ' + Utils.escapeHtml(p.kabupaten_kota || '-') + ', ' + Utils.escapeHtml(p.provinsi || '-');
+      var valHp = Utils.escapeHtml(p.nomor_hp || '-');
+      var valSekolah = Utils.escapeHtml(p.sekolah_asal || '-');
+      
+      var konsentrasiTeks = '1. ' + Utils.escapeHtml(p.konsentrasi_1 || '-');
+      if (p.konsentrasi_2) {
+          konsentrasiTeks += '<br>2. ' + Utils.escapeHtml(p.konsentrasi_2);
+      }
+      
+      var valAyahNama = Utils.escapeHtml(ayah.nama || '-');
+      var valIbuNama = Utils.escapeHtml(ibu.nama || '-');
+      var valOrtuHp = Utils.escapeHtml(ayah.nomor_hp || ibu.nomor_hp || '-');
+      var valAyahKerja = Utils.escapeHtml(ayah.pekerjaan || '-');
+      var valIbuKerja = Utils.escapeHtml(ibu.pekerjaan || '-');
+      var valAyahGaji = Utils.escapeHtml(ayah.penghasilan || '-');
+      var valIbuGaji = Utils.escapeHtml(ibu.penghasilan || '-');
+      
+      var namaOrtuTtd = Utils.escapeHtml(ayah.nama || ibu.nama || '-');
+      var tanggalCetak = Utils.formatTanggal(new Date());
 
-        <!-- JUDUL -->
-        <div class="title">
-          <h3>FORMULIR PENDAFTARAN MURID BARU</h3>
-          <p>Tahun Pelajaran ${Utils.escapeHtml(p.tahun_ajaran || '2027/2028')}</p>
-        </div>
+      // RENDER HTML MENGGUNAKAN CONCATENATION (ANTI ERROR KUTIP)
+      var html = '';
+      
+      // Kop Surat
+      html += '<div class="kop">';
+      html += '  <img src="logo.png" alt="Logo">';
+      html += '  <div class="kop-text">';
+      html += '    <h2>PANITIA PENERIMAAN MURID BARU</h2>';
+      html += '    <h1>SMK MUHAMMADIYAH 1 SURAKARTA</h1>';
+      html += '    <p>Jl. Kahayan 1 Joyotakan Serengan Surakarta 57157</p>';
+      html += '    <p>Telp. 0271-646940 HP. / 0851 1363 4442</p>';
+      html += '    <p>Email: smkmutusuka@gmail.com | Website: mutusuka.sch.id</p>';
+      html += '  </div>';
+      html += '</div>';
 
-        <!-- DATA DIRI & FOTO -->
-        <div class="data-container">
-          <div class="foto-box">
-            ${fotoHtml}
-          </div>
-          <div style="flex:1;">
-            <div style="font-weight:bold; margin-bottom:5px;">No. Pendaftaran: ${Utils.escapeHtml(p.nomor_pendaftaran || '-')}</div>
-            <table class="table-data">
-              <tr><td class="label">Nama Lengkap</td><td class="separator">:</td><td><b>${Utils.escapeHtml(p.nama_lengkap || '-')}</b></td></tr>
-              <tr><td class="label">NISN</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nisn || '-')}</td></tr>
-              <tr><td class="label">NIK</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nik || '-')}</td></tr>
-              <tr><td class="label">Tempat, Tanggal Lahir</td><td class="separator">:</td><td>${Utils.escapeHtml(p.tempat_lahir || '-')}, ${Utils.formatTanggal(p.tanggal_lahir)}</td></tr>
-              <tr><td class="label">Jenis Kelamin</td><td class="separator">:</td><td>${Utils.escapeHtml(p.jenis_kelamin || '-')}</td></tr>
-              <tr><td class="label">Agama</td><td class="separator">:</td><td>${Utils.escapeHtml(p.agama || '-')}</td></tr>
-              <tr><td class="label">Alamat Lengkap</td><td class="separator">:</td><td>${Utils.escapeHtml(p.alamat || '-')}, RT ${p.rt || '-'} RW ${p.rw || '-'}, ${Utils.escapeHtml(p.desa_kelurahan || '-')}, ${Utils.escapeHtml(p.kecamatan || '-')}, ${Utils.escapeHtml(p.kabupaten_kota || '-')}, ${Utils.escapeHtml(p.provinsi || '-')}</td></tr>
-              <tr><td class="label">No. HP / WA</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nomor_hp || '-')}</td></tr>
-              <tr><td class="label">Sekolah Asal</td><td class="separator">:</td><td>${Utils.escapeHtml(p.sekolah_asal || '-')}</td></tr>
-              <tr><td class="label">Pilihan Konsentrasi</td><td class="separator">:</td><td>1. ${Utils.escapeHtml(p.konsentrasi_1 || '-')} ${p.konsentrasi_2 ? '<br>2. ' + Utils.escapeHtml(p.konsentrasi_2) : ''}</td></tr>
-            </table>
-          </div>
-        </div>
+      // Judul
+      html += '<div class="title">';
+      html += '  <h3>FORMULIR PENDAFTARAN MURID BARU</h3>';
+      html += '  <p>Tahun Pelajaran ' + Utils.escapeHtml(p.tahun_ajaran || '2027/2028') + '</p>';
+      html += '</div>';
 
-        <!-- DATA ORANG TUA -->
-        <div class="section-title">DATA ORANG TUA / WALI</div>
-        <table class="table-data">
-          <tr><td class="label">Nama Ayah</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.nama || '-')}</td></tr>
-          <tr><td class="label">Nama Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ibu.nama || '-')}</td></tr>
-          <tr><td class="label">No. HP Orang Tua</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.nomor_hp || ibu.nomor_hp || '-')}</td></tr>
-          <tr><td class="label">Pekerjaan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.pekerjaan || '-')} / ${Utils.escapeHtml(ibu.pekerjaan || '-')}</td></tr>
-          <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.penghasilan || '-')} / ${Utils.escapeHtml(ibu.penghasilan || '-')}</td></tr>
-        </table>
+      // Data Diri & Foto
+      html += '<div class="data-container">';
+      html += '  <div class="foto-box">' + fotoHtml + '</div>';
+      html += '  <div style="flex:1;">';
+      html += '    <div style="font-weight:bold; margin-bottom:5px;">No. Pendaftaran: ' + Utils.escapeHtml(p.nomor_pendaftaran || '-') + '</div>';
+      html += '    <table class="table-data">';
+      html += '      <tr><td class="label">Nama Lengkap</td><td class="separator">:</td><td><b>' + valNama + '</b></td></tr>';
+      html += '      <tr><td class="label">NISN</td><td class="separator">:</td><td>' + valNisn + '</td></tr>';
+      html += '      <tr><td class="label">NIK</td><td class="separator">:</td><td>' + valNik + '</td></tr>';
+      html += '      <tr><td class="label">Tempat, Tanggal Lahir</td><td class="separator">:</td><td>' + valTtl + '</td></tr>';
+      html += '      <tr><td class="label">Jenis Kelamin</td><td class="separator">:</td><td>' + valJk + '</td></tr>';
+      html += '      <tr><td class="label">Agama</td><td class="separator">:</td><td>' + valAgama + '</td></tr>';
+      html += '      <tr><td class="label">Alamat Lengkap</td><td class="separator">:</td><td>' + valAlamat + '</td></tr>';
+      html += '      <tr><td class="label">No. HP / WA</td><td class="separator">:</td><td>' + valHp + '</td></tr>';
+      html += '      <tr><td class="label">Sekolah Asal</td><td class="separator">:</td><td>' + valSekolah + '</td></tr>';
+      html += '      <tr><td class="label">Pilihan Konsentrasi</td><td class="separator">:</td><td>' + konsentrasiTeks + '</td></tr>';
+      html += '    </table>';
+      html += '  </div>';
+      html += '</div>';
 
-        <!-- TANDA TANGAN -->
-        <div class="signature-box">
-          <div class="signature-item">
-            <p>Calon Murid,</p>
-            <div class="signature-space"></div>
-            <p class="signature-name">${Utils.escapeHtml(p.nama_lengkap || '-')}</p>
-          </div>
-          <div class="signature-item">
-            <p>Surakarta, ${Utils.formatTanggal(new Date())}</p>
-            <p>Orang Tua / Wali,</p>
-            <div class="signature-space"></div>
-            <p class="signature-name">${Utils.escapeHtml(ayah.nama || ibu.nama || '-')}</p>
-          </div>
-        </div>
-      `;
+      // Data Orang Tua
+      html += '<div class="section-title">DATA ORANG TUA / WALI</div>';
+      html += '<table class="table-data">';
+      html += '  <tr><td class="label">Nama Ayah</td><td class="separator">:</td><td>' + valAyahNama + '</td></tr>';
+      html += '  <tr><td class="label">Nama Ibu</td><td class="separator">:</td><td>' + valIbuNama + '</td></tr>';
+      html += '  <tr><td class="label">No. HP Orang Tua</td><td class="separator">:</td><td>' + valOrtuHp + '</td></tr>';
+      html += '  <tr><td class="label">Pekerjaan Ayah / Ibu</td><td class="separator">:</td><td>' + valAyahKerja + ' / ' + valIbuKerja + '</td></tr>';
+      html += '  <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>' + valAyahGaji + ' / ' + valIbuGaji + '</td></tr>';
+      html += '</table>';
 
+      // Tanda Tangan
+      html += '<div class="signature-box">';
+      html += '  <div class="signature-item">';
+      html += '    <p>Calon Murid,</p>';
+      html += '    <div class="signature-space"></div>';
+      html += '    <p class="signature-name">' + valNama + '</p>';
+      html += '  </div>';
+      html += '  <div class="signature-item">';
+      html += '    <p>Surakarta, ' + tanggalCetak + '</p>';
+      html += '    <p>Orang Tua / Wali,</p>';
+      html += '    <div class="signature-space"></div>';
+      html += '    <p class="signature-name">' + namaOrtuTtd + '</p>';
+      html += '  </div>';
+      html += '</div>';
+
+      // Tampilkan ke layar
       document.getElementById('print-content').innerHTML = html;
       
-      // Otomatis buka dialog print setelah 1 detik
+      // Buka dialog print otomatis
       setTimeout(function() { window.print(); }, 1000);
 
     }).catch(function(err) {
@@ -233,7 +260,6 @@
     });
 
   } catch (error) {
-    // Menampilkan error di layar jika ada masalah Javascript
     document.getElementById('print-content').innerHTML = '<div style="color:red; text-align:center; padding:20px;"><h3>Terjadi Kesalahan Sistem:</h3><p>' + error.message + '</p></div>';
     console.error(error);
   }
