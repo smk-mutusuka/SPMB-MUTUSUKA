@@ -96,7 +96,6 @@
 <script src="auth.js"></script>
 <script>
 (function() {
-  // Pastikan yang membuka halaman ini sudah login
   if (!Auth.isLoggedIn()) {
     document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Akses Ditolak. Silakan login terlebih dahulu.</h2>';
     return;
@@ -108,7 +107,6 @@
     return;
   }
 
-  // Ambil Data dari API
   Api.registration.get(id).then(function(res) {
     if (!res.success) {
       document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Gagal: ' + res.message + '</h2>';
@@ -117,8 +115,39 @@
     
     var d = res.data;
     var p = d.pendaftaran;
-    var k = (d.keluarga && d.keluarga.length) ? d.keluarga[0] : {};
     var fotoUrl = p.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500' : '';
+
+    // =========================================================
+    // LOGIKA PENGAMBILAN DATA ORANG TUA (FLEKSIBEL)
+    // Bisa membaca format Array (V1) maupun Objek (V2)
+    // =========================================================
+    var ayah = {};
+    var ibu = {};
+    
+    if (d.keluarga) {
+      if (Array.isArray(d.keluarga)) {
+        // Format V1: Array of objects (seperti di admin.html asli)
+        d.keluarga.forEach(function(item) {
+          var hub = String(item.hubungan || '').toUpperCase();
+          if (hub === 'AYAH') ayah = item;
+          else if (hub === 'IBU') ibu = item;
+        });
+      } else if (typeof d.keluarga === 'object') {
+        // Format V2: Objek Tunggal (seperti di Registration.gs)
+        ayah = { 
+          nama: d.keluarga.nama_ayah, 
+          pekerjaan: d.keluarga.pekerjaan_ayah, 
+          penghasilan: d.keluarga.penghasilan_ayah, 
+          nomor_hp: d.keluarga.nomor_hp_ortu 
+        };
+        ibu = { 
+          nama: d.keluarga.nama_ibu, 
+          pekerjaan: d.keluarga.pekerjaan_ibu, 
+          penghasilan: d.keluarga.penghasilan_ibu, 
+          nomor_hp: d.keluarga.nomor_hp_ortu 
+        };
+      }
+    }
 
     var html = `
       <!-- KOP SURAT -->
@@ -142,7 +171,7 @@
       <!-- DATA DIRI & FOTO -->
       <div class="data-container">
         <div class="foto-box">
-          ${fotoUrl ? '<img src="' + fotoUrl + '" alt="Foto">' : 'FOTO 3x4'}
+          ${fotoUrl ? '<img src="' + fotoUrl + '" alt="Foto" onerror="this.style.display=\\'none\\'">' : 'FOTO 3x4'}
         </div>
         <div style="flex:1;">
           <div style="font-weight:bold; margin-bottom:5px;">No. Pendaftaran: ${Utils.escapeHtml(p.nomor_pendaftaran || '-')}</div>
@@ -153,7 +182,7 @@
             <tr><td class="label">Tempat, Tanggal Lahir</td><td class="separator">:</td><td>${Utils.escapeHtml(p.tempat_lahir || '-')}, ${Utils.formatTanggal(p.tanggal_lahir)}</td></tr>
             <tr><td class="label">Jenis Kelamin</td><td class="separator">:</td><td>${Utils.escapeHtml(p.jenis_kelamin || '-')}</td></tr>
             <tr><td class="label">Agama</td><td class="separator">:</td><td>${Utils.escapeHtml(p.agama || '-')}</td></tr>
-            <tr><td class="label">Alamat Lengkap</td><td class="separator">:</td><td>${Utils.escapeHtml(p.alamat || '-')}, RT ${p.rt} RW ${p.rw}, ${p.desa_kelurahan}, ${p.kecamatan}, ${p.kabupaten_kota}, ${p.provinsi}</td></tr>
+            <tr><td class="label">Alamat Lengkap</td><td class="separator">:</td><td>${Utils.escapeHtml(p.alamat || '-')}, RT ${p.rt || '-'} RW ${p.rw || '-'}, ${Utils.escapeHtml(p.desa_kelurahan || '-')}, ${Utils.escapeHtml(p.kecamatan || '-')}, ${Utils.escapeHtml(p.kabupaten_kota || '-')}, ${Utils.escapeHtml(p.provinsi || '-')}</td></tr>
             <tr><td class="label">No. HP / WA</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nomor_hp || '-')}</td></tr>
             <tr><td class="label">Sekolah Asal</td><td class="separator">:</td><td>${Utils.escapeHtml(p.sekolah_asal || '-')}</td></tr>
             <tr><td class="label">Pilihan Konsentrasi</td><td class="separator">:</td><td>1. ${Utils.escapeHtml(p.konsentrasi_1 || '-')} ${p.konsentrasi_2 ? '<br>2. ' + Utils.escapeHtml(p.konsentrasi_2) : ''}</td></tr>
@@ -161,14 +190,14 @@
         </div>
       </div>
 
-      <!-- DATA ORANG TUA -->
+      <!-- DATA ORANG TUA (Menggunakan variabel ayah & ibu yang sudah diproses) -->
       <div class="section-title">DATA ORANG TUA / WALI</div>
       <table class="table-data">
-        <tr><td class="label">Nama Ayah</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nama_ayah || '-')}</td></tr>
-        <tr><td class="label">Nama Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nama_ibu || '-')}</td></tr>
-        <tr><td class="label">No. HP Orang Tua</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nomor_hp_ortu || '-')}</td></tr>
-        <tr><td class="label">Pekerjaan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.pekerjaan_ayah || '-')} / ${Utils.escapeHtml(k.pekerjaan_ibu || '-')}</td></tr>
-        <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.penghasilan_ayah || '-')} / ${Utils.escapeHtml(k.penghasilan_ibu || '-')}</td></tr>
+        <tr><td class="label">Nama Ayah</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.nama || '-')}</td></tr>
+        <tr><td class="label">Nama Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ibu.nama || '-')}</td></tr>
+        <tr><td class="label">No. HP Orang Tua</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.nomor_hp || ibu.nomor_hp || '-')}</td></tr>
+        <tr><td class="label">Pekerjaan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.pekerjaan || '-')} / ${Utils.escapeHtml(ibu.pekerjaan || '-')}</td></tr>
+        <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(ayah.penghasilan || '-')} / ${Utils.escapeHtml(ibu.penghasilan || '-')}</td></tr>
       </table>
 
       <!-- TANDA TANGAN -->
@@ -182,7 +211,7 @@
           <p>Surakarta, ${Utils.formatTanggal(new Date())}</p>
           <p>Orang Tua / Wali,</p>
           <div class="signature-space"></div>
-          <p class="signature-name">${Utils.escapeHtml(k.nama_ayah || k.nama_ibu || '-')}</p>
+          <p class="signature-name">${Utils.escapeHtml(ayah.nama || ibu.nama || '-')}</p>
         </div>
       </div>
     `;
