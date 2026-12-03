@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cetak Formulir Pendaftaran</title>
+<style>
+  /* CSS KHUSUS UNTUK KERTAS A4 */
+  body {
+    font-family: 'Times New Roman', Times, serif; /* Font formal untuk formulir */
+    background: #525659; /* Warna abu-abu seperti PDF viewer */
+    margin: 0; padding: 20px;
+    color: #000;
+  }
+
+  .page {
+    background: white;
+    width: 21cm;
+    min-height: 29.7cm;
+    margin: 0 auto;
+    padding: 1.5cm;
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  /* Kop Surat */
+  .kop {
+    display: flex;
+    align-items: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+  .kop img { width: 80px; margin-right: 20px; }
+  .kop-text { text-align: center; flex: 1; line-height: 1.4; }
+  .kop-text h2 { margin: 0; font-size: 18px; font-weight: bold; }
+  .kop-text h1 { margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+  .kop-text p { margin: 0; font-size: 12px; }
+
+  /* Judul Form */
+  .title { text-align: center; margin-bottom: 25px; }
+  .title h3 { margin: 0; font-size: 16px; text-decoration: underline; }
+  .title p { margin: 5px 0 0 0; font-size: 14px; }
+
+  /* Layout Data */
+  .data-container { display: flex; margin-bottom: 20px; }
+  .foto-box {
+    width: 3cm; height: 4cm; border: 1px solid #000;
+    margin-right: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; text-align: center; overflow: hidden;
+  }
+  .foto-box img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .table-data { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-data td { padding: 4px 8px; vertical-align: top; }
+  .table-data td.label { width: 35%; }
+  .table-data td.separator { width: 3%; }
+  
+  .section-title { font-weight: bold; margin-top: 15px; margin-bottom: 5px; background: #eee; padding: 4px 8px; font-size: 14px; }
+  
+  /* Tanda Tangan */
+  .signature-box { display: flex; justify-content: space-between; margin-top: 50px; text-align: center; font-size: 14px; page-break-inside: avoid; }
+  .signature-item { width: 40%; }
+  .signature-space { height: 70px; }
+  .signature-name { font-weight: bold; text-decoration: underline; }
+
+  /* Tombol Kontrol (Sembunyi saat cetak) */
+  .controls { position: fixed; top: 20px; right: 20px; z-index: 100; }
+  .btn { padding: 10px 20px; font-family: sans-serif; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: 10px; }
+  .btn-print { background: #1a5490; color: white; }
+  .btn-close { background: #dc2626; color: white; }
+
+  @media print {
+    body { background: white; margin: 0; padding: 0; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    .controls { display: none !important; }
+    @page { size: A4 portrait; margin: 1.5cm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button class="btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  <button class="btn btn-close" onclick="window.close()">✕ Tutup</button>
+</div>
+
+<div class="page" id="print-content">
+  <div style="text-align:center; padding:50px; font-family:sans-serif;">Memuat data...</div>
+</div>
+
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="api.js"></script>
+<script src="auth.js"></script>
+<script>
+(function() {
+  // Pastikan yang membuka halaman ini sudah login
+  if (!Auth.isLoggedIn()) {
+    document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Akses Ditolak. Silakan login terlebih dahulu.</h2>';
+    return;
+  }
+
+  var id = Utils.getQueryParam('id');
+  if (!id) {
+    document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">ID Pendaftar tidak ditemukan di URL.</h2>';
+    return;
+  }
+
+  // Ambil Data dari API
+  Api.registration.get(id).then(function(res) {
+    if (!res.success) {
+      document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Gagal: ' + res.message + '</h2>';
+      return;
+    }
+    
+    var d = res.data;
+    var p = d.pendaftaran;
+    var k = (d.keluarga && d.keluarga.length) ? d.keluarga[0] : {};
+    var fotoUrl = p.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500' : '';
+
+    var html = `
+      <!-- KOP SURAT -->
+      <div class="kop">
+        <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/80?text=Logo'">
+        <div class="kop-text">
+          <h2>PANITIA PENERIMAAN MURID BARU</h2>
+          <h1>SMK MUHAMMADIYAH 1 SURAKARTA</h1>
+          <p>Jl. Kahayan 1 Joyotakan Serengan Surakarta 57157</p>
+          <p>Telp. 0271-646940 HP. / 0851 1363 4442</p>
+          <p>Email: smkmutusuka@gmail.com | Website: mutusuka.sch.id</p>
+        </div>
+      </div>
+
+      <!-- JUDUL -->
+      <div class="title">
+        <h3>FORMULIR PENDAFTARAN MURID BARU</h3>
+        <p>Tahun Pelajaran ${Utils.escapeHtml(p.tahun_ajaran || '2027/2028')}</p>
+      </div>
+
+      <!-- DATA DIRI & FOTO -->
+      <div class="data-container">
+        <div class="foto-box">
+          ${fotoUrl ? '<img src="' + fotoUrl + '" alt="Foto">' : 'FOTO 3x4'}
+        </div>
+        <div style="flex:1;">
+          <div style="font-weight:bold; margin-bottom:5px;">No. Pendaftaran: ${Utils.escapeHtml(p.nomor_pendaftaran || '-')}</div>
+          <table class="table-data">
+            <tr><td class="label">Nama Lengkap</td><td class="separator">:</td><td><b>${Utils.escapeHtml(p.nama_lengkap || '-')}</b></td></tr>
+            <tr><td class="label">NISN</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nisn || '-')}</td></tr>
+            <tr><td class="label">NIK</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nik || '-')}</td></tr>
+            <tr><td class="label">Tempat, Tanggal Lahir</td><td class="separator">:</td><td>${Utils.escapeHtml(p.tempat_lahir || '-')}, ${Utils.formatTanggal(p.tanggal_lahir)}</td></tr>
+            <tr><td class="label">Jenis Kelamin</td><td class="separator">:</td><td>${Utils.escapeHtml(p.jenis_kelamin || '-')}</td></tr>
+            <tr><td class="label">Agama</td><td class="separator">:</td><td>${Utils.escapeHtml(p.agama || '-')}</td></tr>
+            <tr><td class="label">Alamat Lengkap</td><td class="separator">:</td><td>${Utils.escapeHtml(p.alamat || '-')}, RT ${p.rt} RW ${p.rw}, ${p.desa_kelurahan}, ${p.kecamatan}, ${p.kabupaten_kota}, ${p.provinsi}</td></tr>
+            <tr><td class="label">No. HP / WA</td><td class="separator">:</td><td>${Utils.escapeHtml(p.nomor_hp || '-')}</td></tr>
+            <tr><td class="label">Sekolah Asal</td><td class="separator">:</td><td>${Utils.escapeHtml(p.sekolah_asal || '-')}</td></tr>
+            <tr><td class="label">Pilihan Konsentrasi</td><td class="separator">:</td><td>1. ${Utils.escapeHtml(p.konsentrasi_1 || '-')} ${p.konsentrasi_2 ? '<br>2. ' + Utils.escapeHtml(p.konsentrasi_2) : ''}</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- DATA ORANG TUA -->
+      <div class="section-title">DATA ORANG TUA / WALI</div>
+      <table class="table-data">
+        <tr><td class="label">Nama Ayah</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nama_ayah || '-')}</td></tr>
+        <tr><td class="label">Nama Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nama_ibu || '-')}</td></tr>
+        <tr><td class="label">No. HP Orang Tua</td><td class="separator">:</td><td>${Utils.escapeHtml(k.nomor_hp_ortu || '-')}</td></tr>
+        <tr><td class="label">Pekerjaan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.pekerjaan_ayah || '-')} / ${Utils.escapeHtml(k.pekerjaan_ibu || '-')}</td></tr>
+        <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>${Utils.escapeHtml(k.penghasilan_ayah || '-')} / ${Utils.escapeHtml(k.penghasilan_ibu || '-')}</td></tr>
+      </table>
+
+      <!-- TANDA TANGAN -->
+      <div class="signature-box">
+        <div class="signature-item">
+          <p>Calon Murid,</p>
+          <div class="signature-space"></div>
+          <p class="signature-name">${Utils.escapeHtml(p.nama_lengkap || '-')}</p>
+        </div>
+        <div class="signature-item">
+          <p>Surakarta, ${Utils.formatTanggal(new Date())}</p>
+          <p>Orang Tua / Wali,</p>
+          <div class="signature-space"></div>
+          <p class="signature-name">${Utils.escapeHtml(k.nama_ayah || k.nama_ibu || '-')}</p>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('print-content').innerHTML = html;
+    
+    // Otomatis buka dialog print setelah 1 detik (agar font/gambar selesai dimuat)
+    setTimeout(function() { window.print(); }, 1000);
+
+  }).catch(function(err) {
+    document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Error: ' + err.message + '</h2>';
+  });
+
+})();
+</script>
+</body>
+</html>
