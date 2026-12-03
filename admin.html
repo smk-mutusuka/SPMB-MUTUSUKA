@@ -4,64 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Pendaftar — SPMB SMK Muhammadiyah 1 Surakarta</title>
-<link rel="icon" href="logo.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #f5f7fa; color: #1f2937; min-height: 100vh; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1f2937; min-height: 100vh; }
   .app { display: flex; min-height: 100vh; }
-  .sidebar { width: 260px; background: #1a5490; color: #fff;
-    display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.3s ease; }
-  .sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
-    display: flex; align-items: center; gap: 12px; }
+  .sidebar { width: 260px; background: #1a5490; color: #fff; display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.3s ease; }
+  .sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
   .sidebar-header img { width: 56px; height: 56px; object-fit: contain; }
   .sidebar-header .brand { font-size: 0.85rem; font-weight: 600; line-height: 1.3; }
   .nav { flex: 1; padding: 12px 0; overflow-y: auto; }
-  .nav-group-title { padding: 12px 20px 6px; font-size: 0.7rem;
-    text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.5); }
-  .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 20px;
-    color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem;
-    transition: background 0.15s; border-left: 3px solid transparent; }
+  .nav-group-title { padding: 12px 20px 6px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.5); }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 20px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; transition: background 0.15s; border-left: 3px solid transparent; }
   .nav-item:hover { background: rgba(255,255,255,0.08); }
-  .nav-item.active { background: rgba(255,255,255,0.12);
-    border-left-color: #d4a017; color: #fff; font-weight: 500; }
+  .nav-item.active { background: rgba(255,255,255,0.12); border-left-color: #d4a017; color: #fff; font-weight: 500; }
   .nav-item .ico { font-size: 1.1rem; width: 20px; text-align: center; }
-  .sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1);
-    font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; color: rgba(255,255,255,0.6); }
   .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .topbar { background: #fff; border-bottom: 1px solid #e5e7eb;
-    padding: 12px 24px; display: flex; align-items: center;
-    justify-content: space-between; gap: 16px; }
-  .btn-menu { display: none; background: none; border: none;
-    font-size: 1.4rem; cursor: pointer; color: #1a5490; padding: 4px; }
+  .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .btn-menu { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #1a5490; padding: 4px; }
   .topbar-title { font-size: 1.05rem; font-weight: 600; color: #1a5490; }
   .user-info { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; }
-  .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #1a5490;
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 0.9rem; }
+  .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #1a5490; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; }
   .user-meta { text-align: right; line-height: 1.3; }
   .user-name { font-weight: 600; }
   .user-role { font-size: 0.75rem; color: #6b7280; }
-  .btn-logout { background: #fee2e2; color: #d93025; border: none;
-    padding: 7px 14px; border-radius: 6px; font-size: 0.85rem;
-    font-weight: 500; cursor: pointer; }
+  .btn-logout { background: #fee2e2; color: #d93025; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
   .btn-logout:hover { background: #fecaca; }
   .content { flex: 1; padding: 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
-  .panel { background: #fff; padding: 20px; border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; }
-  .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto;
-    gap: 10px; align-items: end; }
+  .panel { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: end; }
   .filters .field { display: flex; flex-direction: column; gap: 4px; }
   .filters label { font-size: 0.75rem; color: #6b7280; font-weight: 500; }
-  .filters input, .filters select {
-    padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px;
-    font-size: 0.9rem; font-family: inherit; background: #fff; }
-  .filters input:focus, .filters select:focus {
-    outline: none; border-color: #1a5490;
-    box-shadow: 0 0 0 3px rgba(26,84,144,0.1); }
-  .btn { padding: 9px 16px; border: none; border-radius: 6px;
-    font-size: 0.9rem; font-weight: 500; cursor: pointer;
-    font-family: inherit; transition: background 0.15s; }
+  .filters input, .filters select { padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.9rem; font-family: inherit; background: #fff; }
+  .filters input:focus, .filters select:focus { outline: none; border-color: #1a5490; box-shadow: 0 0 0 3px rgba(26,84,144,0.1); }
+  .btn { padding: 9px 16px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
   .btn-primary { background: #1a5490; color: #fff; }
   .btn-primary:hover { background: #143f6e; }
   .btn-secondary { background: #e5e7eb; color: #1f2937; }
@@ -76,97 +52,44 @@
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
-  th { background: #f9fafb; font-weight: 600; color: #374151;
-    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
+  th { background: #f9fafb; font-weight: 600; color: #374151; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
   tbody tr:hover { background: #f9fafb; }
   td.actions { white-space: nowrap; }
   td.actions .btn { margin-right: 4px; }
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 12px;
-    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.3px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
   .st-DRAFT { background: #e5e7eb; color: #374151; }
   .st-TERKIRIM { background: #dbeafe; color: #1e40af; }
   .st-PERLU_PERBAIKAN { background: #fef3c7; color: #92400e; }
   .st-TERVERIFIKASI { background: #d1fae5; color: #065f46; }
   .st-DIBATALKAN { background: #fee2e2; color: #991b1b; }
   .empty { text-align: center; padding: 40px 20px; color: #6b7280; }
-  .pagination { display: flex; align-items: center; justify-content: center;
-    gap: 8px; margin-top: 16px; font-size: 0.85rem; }
-  .pagination button { padding: 6px 12px; border: 1px solid #d1d5db;
-    background: #fff; border-radius: 6px; cursor: pointer; font-family: inherit; }
+  .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 0.85rem; }
+  .pagination button { padding: 6px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-family: inherit; }
   .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
   .pagination button:not(:disabled):hover { background: #f3f4f6; }
-  .detail-head { display: flex; justify-content: space-between;
-    align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
   .detail-head h2 { font-size: 1.2rem; color: #1a5490; margin-bottom: 4px; }
   .detail-head .sub { color: #6b7280; font-size: 0.85rem; }
-  .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px 20px; margin-bottom: 8px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 20px; margin-bottom: 8px; }
   .field-pair { display: flex; flex-direction: column; gap: 2px; }
   .field-pair .lbl { font-size: 0.72rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.3px; }
   .field-pair .val { font-size: 0.92rem; color: #1f2937; word-break: break-word; }
-  .section-sub { font-size: 0.95rem; font-weight: 600; color: #1f2937;
-    margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e5e7eb; }
-  .doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-  .doc-item { padding: 14px; border: 1px solid #e5e7eb; border-radius: 8px;
-    background: #f9fafb; font-size: 0.85rem; }
-  .doc-item .doc-type { font-weight: 700; color: #1a5490; margin-bottom: 6px;
-    font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
-  .doc-item .doc-meta { color: #6b7280; font-size: 0.78rem; margin-bottom: 4px; }
-  .doc-item .doc-name { color: #374151; font-size: 0.75rem;
-    word-break: break-all; margin: 6px 0; font-family: monospace; }
-  .doc-item a { color: #1a5490; text-decoration: none; font-size: 0.8rem;
-    font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  .section-sub { font-size: 0.95rem; font-weight: 600; color: #1f2937; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e5e7eb; }
+  .sub-table { font-size: 0.85rem; }
+  .sub-table th { font-size: 0.72rem; }
+  .doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .doc-item { padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; font-size: 0.85rem; }
+  .doc-item .doc-type { font-weight: 600; color: #1a5490; margin-bottom: 4px; }
+  .doc-item .doc-meta { color: #6b7280; font-size: 0.78rem; }
+  .doc-item a { color: #1a5490; text-decoration: none; font-size: 0.8rem; }
   .doc-item a:hover { text-decoration: underline; }
-  .doc-item .doc-ok { color: #059669; font-weight: 600; }
-  .doc-item .doc-wait { color: #d97706; font-weight: 600; }
-  .overlay { display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.4); z-index: 99; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 99; }
   .overlay.show { display: block; }
-  .badge-role { display: inline-block; padding: 3px 10px; border-radius: 12px;
-    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.3px; }
+  .badge-role { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
   .role-ADMIN { background: #dbeafe; color: #1e40af; }
   .role-WAWANCARA { background: #fef3c7; color: #92400e; }
   .role-BENDAHARA { background: #d1fae5; color: #065f46; }
   .role-SELEKSI { background: #ede9fe; color: #5b21b6; }
-  .role-PENDAFTARAN { background: #e0e7ff; color: #3730a3; }
-  .retry-box { text-align: center; padding: 40px 20px; }
-  .retry-box .ico { font-size: 3rem; margin-bottom: 12px; }
-  .retry-box h2 { color: #dc2626; margin-bottom: 8px; font-size: 1.1rem; }
-  .retry-box p { color: #6b7280; margin-bottom: 16px; font-size: 0.9rem; }
-  .retry-box .btn { margin: 0 4px; }
-
-  /* CSS Cetak */
-  #print-area { display: none; }
-  @media print {
-    @page { size: A4 portrait; margin: 15mm 20mm; }
-    html, body { background: #fff !important; color: #000 !important; }
-    body * { visibility: hidden; }
-    #print-area, #print-area * { visibility: visible; }
-    #print-area { display: block !important; position: absolute; left: 0; top: 0; width: 100%;
-      font-family: 'Times New Roman', Times, serif; color: #000 !important; font-size: 12pt; }
-    .no-print { display: none !important; }
-    .form-bio .kop-img { width: 100%; max-height: 30mm; object-fit: contain; display: block; margin-bottom: 4mm; }
-    .form-bio .judul { text-align: center; margin: 4mm 0 6mm 0; }
-    .form-bio .judul h3 { font-size: 14pt; font-weight: 700; text-decoration: underline; margin: 0; letter-spacing: 1px; }
-    .form-bio .judul p { margin: 2mm 0 0 0; font-size: 12pt; }
-    .form-bio .layout-container { display: flex; gap: 8mm; margin-bottom: 5mm; }
-    .form-bio .photo-container { width: 4cm; flex-shrink: 0; text-align: center; }
-    .form-bio .photo-box { width: 4cm; height: 5.5cm; border: 1px solid #000; object-fit: cover; display: block; background: #f9fafb; line-height: 5.5cm; color: #999; font-size: 10pt; }
-    .form-bio .photo-label { font-size: 10pt; margin-top: 2mm; font-weight: bold; }
-    .form-bio .form-content { flex: 1; }
-    .form-bio table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
-    .form-bio table td { padding: 1mm 2mm; vertical-align: top; font-size: 12pt; }
-    .form-bio table td.lbl { width: 35mm; }
-    .form-bio table td.colon { width: 3mm; }
-    .form-bio table td.val { font-weight: 500; }
-    .form-bio h4 { font-size: 12pt; font-weight: 700; margin: 4mm 0 1mm 0; }
-    .form-bio .ttd-box { display: flex; justify-content: space-between; margin-top: 15mm; text-align: center; }
-    .form-bio .ttd-box .kolom { width: 60mm; }
-    .form-bio .ttd-box .spasi { height: 25mm; }
-  }
-
   @media (max-width: 900px) {
     .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; transform: translateX(-100%); }
     .sidebar.open { transform: translateX(0); }
@@ -180,9 +103,52 @@
     .content { padding: 16px; }
     .filters { grid-template-columns: 1fr; }
   }
+
+  /* =========================================================
+     CSS KHUSUS UNTUK CETAK (PRINT)
+     ========================================================= */
+  @media print {
+    /* Sembunyikan UI Aplikasi */
+    .sidebar, .topbar, .overlay, .btn, .btn-logout, .filters, .pagination, 
+    .detail-head .btn, #detail-panel .section-sub + div > button, 
+    #detail-panel .section-sub + div > input, #detail-panel .section-sub + div > label { 
+      display: none !important; 
+    }
+
+    /* Reset layout utama */
+    body, html, .app, .main, .content, #detail-panel { 
+      height: auto !important; 
+      min-height: auto !important; 
+      overflow: visible !important; 
+      margin: 0 !important; 
+      padding: 0 !important; 
+      width: 100% !important; 
+      max-width: 100% !important; 
+      background: #fff !important; 
+      display: block !important;
+    }
+
+    /* Atur ukuran kertas */
+    @page { size: A4 portrait; margin: 1.5cm; }
+
+    /* Mencegah konten terpotong di tengah */
+    .table-wrap, .doc-list, .detail-grid, .section-sub, tr, td, th { 
+      page-break-inside: avoid !important; 
+      break-inside: avoid !important; 
+    }
+
+    /* Perbaiki grid agar rapi saat dicetak */
+    .detail-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .section-sub { margin-top: 15px !important; border-bottom: 1px solid #000 !important; color: #000 !important; }
+    .field-pair .lbl { color: #000 !important; font-weight: 600; }
+    
+    /* Paksa warna background tabel tercetak */
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
+
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
@@ -192,7 +158,9 @@
     <nav class="nav" id="nav"></nav>
     <div class="sidebar-footer">Versi 1.0.0</div>
   </aside>
+
   <div class="overlay" id="overlay"></div>
+
   <main class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:12px;">
@@ -208,35 +176,81 @@
         <button class="btn-logout" id="btn-logout">Keluar</button>
       </div>
     </header>
+
     <div class="content" id="content"></div>
   </main>
 </div>
-
-<div id="print-area"></div>
 
 <script src="config.js"></script>
 <script src="utils.js"></script>
 <script src="api.js"></script>
 <script src="auth.js"></script>
-<script src="nav.js"></script>
 <script>
 (function () {
   'use strict';
-  
-  // MENGIZINKAN ADMIN, WAWANCARA, PENDAFTARAN
-  if (!Auth.guard(['ADMIN', 'WAWANCARA', 'PENDAFTARAN', 'PENDAFTAR'])) return;
+
+  if (!Auth.guard([])) return;
 
   var user = Auth.getUser();
   var role = user.role || '-';
   var displayName = user.display_name || user.username || 'Petugas';
-  
+
   document.getElementById('user-name').textContent = displayName;
-  document.getElementById('user-role').innerHTML =
-    '<span class="badge-role role-' + Utils.escapeHtml(role) + '">' + Utils.escapeHtml(role) + '</span>';
+  document.getElementById('user-role').innerHTML = '<span class="badge-role role-' + Utils.escapeHtml(role) + '">' + Utils.escapeHtml(role) + '</span>';
   document.getElementById('user-avatar').textContent = displayName.charAt(0).toUpperCase();
-  
-  Nav.render('admin');
-  
+
+  var menus = {
+    ADMIN: [
+      { group: 'Utama', items: [{ icon: '🏠', label: 'Dashboard', href: 'dashboard.html' }]},
+      { group: 'Pendaftaran', items: [
+        { icon: '👥', label: 'Daftar Pendaftar', href: 'admin.html', active: true },
+        { icon: '✅', label: 'Verifikasi Data', href: 'admin.html' }
+      ]},
+      { group: 'Proses', items: [
+        { icon: '🎤', label: 'Wawancara', href: 'interview.html' },
+        { icon: '💰', label: 'Pembayaran', href: 'payment.html' },
+        { icon: '📋', label: 'Hasil Seleksi', href: 'selection.html' }
+      ]},
+      { group: 'Sistem', items: [
+        { icon: '📊', label: 'Laporan', href: '#' },
+        { icon: '⚙️', label: 'Pengaturan', href: 'settings.html' }
+      ]}
+    ],
+    WAWANCARA: [
+      { group: 'Utama', items: [{ icon: '🏠', label: 'Dashboard', href: 'dashboard.html' }]},
+      { group: 'Wawancara', items: [
+        { icon: '🔍', label: 'Cari Siswa', href: 'interview.html', active: true },
+        { icon: '📝', label: 'Riwayat Wawancara', href: 'interview.html' }
+      ]}
+    ],
+    BENDAHARA: [
+      { group: 'Utama', items: [{ icon: '🏠', label: 'Dashboard', href: 'dashboard.html' }]},
+      { group: 'Pembayaran', items: [
+        { icon: '💵', label: 'Input Pembayaran', href: 'payment.html', active: true },
+        { icon: '🧾', label: 'Riwayat Transaksi', href: 'payment.html' }
+      ]}
+    ],
+    SELEKSI: [
+      { group: 'Utama', items: [{ icon: '🏠', label: 'Dashboard', href: 'dashboard.html' }]},
+      { group: 'Seleksi', items: [
+        { icon: '📋', label: 'Tetapkan Hasil', href: 'selection.html', active: true },
+        { icon: '📄', label: 'Cetak Pengumuman', href: 'selection.html' }
+      ]}
+    ]
+  };
+
+  var nav = document.getElementById('nav');
+  var menu = menus[role] || menus.ADMIN;
+  var html = '';
+  menu.forEach(function (g) {
+    html += '<div class="nav-group-title">' + Utils.escapeHtml(g.group) + '</div>';
+    g.items.forEach(function (it) {
+      var cls = 'nav-item' + (it.active ? ' active' : '');
+      html += '<a href="' + Utils.escapeHtml(it.href) + '" class="' + cls + '"><span class="ico">' + it.icon + '</span><span>' + Utils.escapeHtml(it.label) + '</span></a>';
+    });
+  });
+  nav.innerHTML = html;
+
   var sidebar = document.getElementById('sidebar');
   var overlay = document.getElementById('overlay');
   document.getElementById('btn-menu').addEventListener('click', function () {
@@ -286,24 +300,12 @@
     document.getElementById('page-title').textContent = 'Daftar Pendaftar';
     document.getElementById('content').innerHTML =
       '<div class="panel"><div class="filters">' +
-        '<div class="field"><label>Cari (nama / NISN / no. pendaftaran)</label>' +
-          '<input type="text" id="filter-q" placeholder="Ketik untuk mencari..." value="' + Utils.escapeHtml(state.q) + '"></div>' +
-        '<div class="field"><label>Status</label>' +
-          '<select id="filter-status">' +
-            '<option value="">Semua</option>' +
-            '<option value="DRAFT">DRAFT</option>' +
-            '<option value="TERKIRIM">TERKIRIM</option>' +
-            '<option value="PERLU_PERBAIKAN">PERLU PERBAIKAN</option>' +
-            '<option value="TERVERIFIKASI">TERVERIFIKASI</option>' +
-            '<option value="DIBATALKAN">DIBATALKAN</option>' +
-          '</select></div>' +
-        '<div class="field"><label>Konsentrasi</label>' +
-          '<select id="filter-konsentrasi"><option value="">Semua</option></select></div>' +
-        '<div><button class="btn btn-primary" id="btn-terapkan">Terapkan</button></div>' +
-      '</div></div>' +
-      '<div class="panel"><div class="table-wrap" id="table-wrap">' +
-        '<div class="empty">Memuat data...</div></div>' +
-        '<div class="pagination" id="pagination"></div></div>';
+          '<div class="field"><label>Cari (nama / NISN / no. pendaftaran)</label><input type="text" id="filter-q" placeholder="Ketik untuk mencari..." value="' + Utils.escapeHtml(state.q) + '"></div>' +
+          '<div class="field"><label>Status</label><select id="filter-status"><option value="">Semua</option><option value="DRAFT">DRAFT</option><option value="TERKIRIM">TERKIRIM</option><option value="PERLU_PERBAIKAN">PERLU PERBAIKAN</option><option value="TERVERIFIKASI">TERVERIFIKASI</option><option value="DIBATALKAN">DIBATALKAN</option></select></div>' +
+          '<div class="field"><label>Konsentrasi</label><select id="filter-konsentrasi"><option value="">Semua</option></select></div>' +
+          '<div><button class="btn btn-primary" id="btn-terapkan">Terapkan</button></div>' +
+        '</div></div>' +
+      '<div class="panel"><div class="table-wrap" id="table-wrap"><div class="empty">Memuat data...</div></div><div class="pagination" id="pagination"></div></div>';
 
     document.getElementById('filter-status').value = state.status;
     var sel = document.getElementById('filter-konsentrasi');
@@ -319,6 +321,7 @@
     document.getElementById('filter-q').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') document.getElementById('btn-terapkan').click();
     });
+
     loadList();
   }
 
@@ -326,17 +329,11 @@
     Utils.showLoading('Memuat daftar pendaftar...');
     Api.registration.list(state).then(function (res) {
       Utils.hideLoading();
-      if (!res.success) {
-        document.getElementById('table-wrap').innerHTML =
-          '<div class="empty">Gagal memuat: ' + Utils.escapeHtml(res.message || '') + '</div>';
-        return;
-      }
+      if (!res.success) { document.getElementById('table-wrap').innerHTML = '<div class="empty">Gagal memuat: ' + Utils.escapeHtml(res.message || '') + '</div>'; return; }
       renderTable(res.data);
     }).catch(function (err) {
       Utils.hideLoading();
-      document.getElementById('table-wrap').innerHTML =
-        '<div class="empty">Error: ' + Utils.escapeHtml(err.message) + '<br>' +
-        '<button class="btn btn-primary btn-sm" onclick="location.reload()" style="margin-top:12px;">Ulangi</button></div>';
+      document.getElementById('table-wrap').innerHTML = '<div class="empty">Error: ' + Utils.escapeHtml(err.message) + '</div>';
     });
   }
 
@@ -350,212 +347,110 @@
     var rows = '';
     data.items.forEach(function (it) {
       var st = String(it.status_pendaftaran || 'DRAFT').toUpperCase();
-      rows += '<tr>' +
-        '<td><strong>' + Utils.escapeHtml(it.nomor_pendaftaran || '-') + '</strong></td>' +
-        '<td>' + Utils.escapeHtml(it.nama_lengkap || '-') + '</td>' +
-        '<td>' + Utils.escapeHtml(it.nisn || '-') + '</td>' +
+      rows += '<tr><td><strong>' + Utils.escapeHtml(it.nomor_pendaftaran || '-') + '</strong></td>' +
+        '<td>' + Utils.escapeHtml(it.nama_lengkap || '-') + '</td><td>' + Utils.escapeHtml(it.nisn || '-') + '</td>' +
         '<td>' + Utils.escapeHtml(namaKonsentrasi(it.konsentrasi_1)) + '</td>' +
         '<td><span class="badge st-' + st + '">' + st.replace('_',' ') + '</span></td>' +
         '<td>' + Utils.formatTanggal(it.tanggal_daftar || it.submitted_at) + '</td>' +
-        '<td class="actions">' +
-          '<button class="btn btn-secondary btn-sm btn-detail" data-id="' + Utils.escapeHtml(it.registration_id) + '">Detail</button>' +
-        '</td></tr>';
+        '<td class="actions"><button class="btn btn-secondary btn-sm btn-detail" data-id="' + Utils.escapeHtml(it.registration_id) + '">Detail</button></td></tr>';
     });
-    wrap.innerHTML =
-      '<table><thead><tr>' +
-        '<th>No. Pendaftaran</th><th>Nama</th><th>NISN</th>' +
-        '<th>Konsentrasi 1</th><th>Status</th><th>Tgl Daftar</th><th>Aksi</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table>';
+    wrap.innerHTML = '<table><thead><tr><th>No. Pendaftaran</th><th>Nama</th><th>NISN</th><th>Konsentrasi 1</th><th>Status</th><th>Tgl Daftar</th><th>Aksi</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
     wrap.querySelectorAll('.btn-detail').forEach(function (b) {
-      b.addEventListener('click', function () {
-        window.location.href = 'admin.html?mode=detail&id=' + encodeURIComponent(b.getAttribute('data-id'));
-      });
+      b.addEventListener('click', function () { window.location.href = 'admin.html?mode=detail&id=' + encodeURIComponent(b.getAttribute('data-id')); });
     });
+
     var p = document.getElementById('pagination');
-    p.innerHTML =
-      '<button id="pg-prev"' + (data.page <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
-      '<span>Halaman ' + data.page + ' dari ' + data.total_pages + ' (' + data.total + ' data)</span>' +
-      '<button id="pg-next"' + (data.page >= data.total_pages ? ' disabled' : '') + '>Next ›</button>';
-    document.getElementById('pg-prev').addEventListener('click', function () {
-      if (state.page > 1) { state.page--; loadList(); }
-    });
-    document.getElementById('pg-next').addEventListener('click', function () {
-      if (state.page < data.total_pages) { state.page++; loadList(); }
-    });
+    p.innerHTML = '<button id="pg-prev"' + (data.page <= 1 ? ' disabled' : '') + '>‹ Prev</button><span>Halaman ' + data.page + ' dari ' + data.total_pages + ' (' + data.total + ' data)</span><button id="pg-next"' + (data.page >= data.total_pages ? ' disabled' : '') + '>Next ›</button>';
+    document.getElementById('pg-prev').addEventListener('click', function () { if (state.page > 1) { state.page--; loadList(); } });
+    document.getElementById('pg-next').addEventListener('click', function () { if (state.page < data.total_pages) { state.page++; loadList(); } });
   }
 
   function renderDetail() {
     document.getElementById('page-title').textContent = 'Detail Pendaftar';
-    document.getElementById('content').innerHTML =
-      '<div class="panel" id="detail-panel"><div class="empty">Memuat detail...</div></div>';
-    if (!detailId) {
-      document.getElementById('detail-panel').innerHTML =
-        '<div class="empty">Parameter id tidak ditemukan. <a href="admin.html">Kembali</a></div>';
-      return;
-    }
+    document.getElementById('content').innerHTML = '<div class="panel" id="detail-panel"><div class="empty">Memuat detail...</div></div>';
+    if (!detailId) { document.getElementById('detail-panel').innerHTML = '<div class="empty">Parameter id tidak ditemukan. <a href="admin.html">Kembali</a></div>'; return; }
+    
     Utils.showLoading('Memuat detail...');
-    var timeoutHandle = setTimeout(function () {
-      Utils.hideLoading();
-      showRetry('Server tidak menjawab dalam 30 detik.');
-    }, 30000);
     Api.registration.get(detailId).then(function (res) {
-      clearTimeout(timeoutHandle);
       Utils.hideLoading();
-      if (!res.success) {
-        if (res.code === 'NOT_FOUND') {
-          document.getElementById('detail-panel').innerHTML =
-            '<div class="empty">Data pendaftar tidak ditemukan.<br>' +
-            '<a href="admin.html" class="btn btn-secondary btn-sm" style="margin-top:12px;">← Kembali</a></div>';
-          return;
-        }
-        showRetry('Gagal memuat: ' + (res.message || 'Error'));
-        return;
-      }
-      try { renderDetailContent(res.data); }
-      catch (e) { showRetry('Terjadi kesalahan: ' + e.message); }
+      if (!res.success) { document.getElementById('detail-panel').innerHTML = '<div class="empty">Gagal: ' + Utils.escapeHtml(res.message) + ' <a href="admin.html">Kembali</a></div>'; return; }
+      renderDetailContent(res.data);
     }).catch(function (err) {
-      clearTimeout(timeoutHandle);
       Utils.hideLoading();
-      var msg = err.message || 'Error';
-      if (msg.indexOf('timeout') >= 0 || msg.indexOf('AbortError') >= 0) msg = 'Server tidak menjawab. Coba lagi.';
-      showRetry(msg);
+      document.getElementById('detail-panel').innerHTML = '<div class="empty">Error: ' + Utils.escapeHtml(err.message) + '</div>';
     });
   }
 
-  function showRetry(message) {
-    document.getElementById('detail-panel').innerHTML =
-      '<div class="retry-box">' +
-        '<div class="ico">⚠️</div><h2>Gagal Memuat Data</h2>' +
-        '<p>' + Utils.escapeHtml(message) + '</p>' +
-        '<button class="btn btn-primary" id="btn-retry">🔄 Coba Lagi</button>' +
-        '<a href="admin.html" class="btn btn-secondary">← Kembali ke Daftar</a>' +
-      '</div>';
-    var rb = document.getElementById('btn-retry');
-    if (rb) rb.addEventListener('click', renderDetail);
-  }
-
   function fieldPair(lbl, val) {
-    return '<div class="field-pair"><div class="lbl">' + Utils.escapeHtml(lbl) + '</div>' +
-           '<div class="val">' + Utils.escapeHtml(val || '-') + '</div></div>';
-  }
-  
-  function labelStatusOrtu(s) {
-    return { 'LENGKAP':'Kedua orang tua lengkap','YATIM_AYAH':'Yatim (ayah meninggal)',
-      'YATIM_IBU':'Yatim (ibu meninggal)','YATIM_PIATU':'Yatim piatu' }[s] || s || '-';
-  }
-  function labelPekerjaan(p) {
-    return { 'TIDAK_BEKERJA':'Tidak Bekerja','BURUH':'Buruh','PEDAGANG':'Pedagang',
-      'PETANI':'Petani','PEGAWAI_SWASTA':'Pegawai Swasta','ASN':'ASN',
-      'TNI_POLRI':'TNI/Polri','JASA_PROFESIONAL':'Jasa Profesional' }[p] || p || '-';
-  }
-  function labelPenghasilan(p) {
-    return { '0-750000':'Rp 0 - 750.000','750000-1500000':'Rp 750.000 - 1.500.000',
-      '1500000-2500000':'Rp 1.500.000 - 2.500.000','>2500000':'> Rp 2.500.000' }[p] || p || '-';
-  }
-  function labelJenisDokumen(j) {
-    return { 'FOTO':'📷 Foto Siswa','KK':'👨‍👩‍👧 Kartu Keluarga',
-      'AKTA':'📜 Akta Kelahiran','IJAZAH':'🎓 Ijazah' }[j] || j || '-';
+    return '<div class="field-pair"><div class="lbl">' + Utils.escapeHtml(lbl) + '</div><div class="val">' + Utils.escapeHtml(val || '-') + '</div></div>';
   }
 
   function renderDetailContent(d) {
-    if (!d || !d.pendaftaran) throw new Error('Struktur data tidak lengkap');
     var p = d.pendaftaran;
     var st = String(p.status_pendaftaran || 'DRAFT').toUpperCase();
-    
-    // Menampilkan Nama di Judul Tab Browser
-    document.title = (p.nomor_pendaftaran || 'SPMB') + ' - ' + (p.nama_lengkap || 'Detail');
 
-    var html =
-      '<div class="detail-head"><div>' +
-          '<h2>' + Utils.escapeHtml(p.nama_lengkap || '-') + '</h2>' +
-          '<div class="sub">' + Utils.escapeHtml(p.nomor_pendaftaran || '-') + ' • NISN ' + Utils.escapeHtml(p.nisn || '-') + '</div>' +
-        '</div><div style="display:flex;gap:8px;align-items:center;">' +
+    var html = '<div class="detail-head"><div><h2>' + Utils.escapeHtml(p.nama_lengkap || '-') + '</h2><div class="sub">' + Utils.escapeHtml(p.nomor_pendaftaran || '-') + ' • ' + Utils.escapeHtml(p.nisn || '-') + '</div></div>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
           '<span class="badge st-' + st + '">' + st.replace('_',' ') + '</span>' +
-          '<button class="btn btn-primary btn-sm" id="btn-print-bio">🖨️ Cetak Formulir</button>' +
-          '<button class="btn btn-success btn-sm" id="btn-print-kartu">🎫 Cetak Kartu</button>' +
+          '<button class="btn btn-primary btn-sm" id="btn-cetak-formulir">🖨️ Cetak Formulir</button>' +
           '<a href="admin.html" class="btn btn-secondary btn-sm">← Kembali</a>' +
         '</div></div>';
-        
+
     html += '<div class="section-sub">Data Siswa</div><div class="detail-grid">' +
-      fieldPair('Nama Lengkap', p.nama_lengkap) + fieldPair('NISN', p.nisn) +
-      fieldPair('NIK', p.nik) + fieldPair('Tempat Lahir', p.tempat_lahir) +
-      fieldPair('Tanggal Lahir', p.tanggal_lahir ? Utils.formatTanggal(p.tanggal_lahir) : '-') +
-      fieldPair('Jenis Kelamin', p.jenis_kelamin === 'L' ? 'Laki-laki' : (p.jenis_kelamin === 'P' ? 'Perempuan' : p.jenis_kelamin)) +
-      fieldPair('Agama', p.agama) + fieldPair('Kewarganegaraan', p.kewarganegaraan) +
-      fieldPair('Email', p.email) + fieldPair('No. HP Siswa', p.nomor_hp) + '</div>';
-      
+      fieldPair('Nama Lengkap', p.nama_lengkap) + fieldPair('NISN', p.nisn) + fieldPair('NIK', p.nik) + fieldPair('No. KK', p.nomor_kk) +
+      fieldPair('Tempat Lahir', p.tempat_lahir) + fieldPair('Tanggal Lahir', p.tanggal_lahir ? Utils.formatTanggal(p.tanggal_lahir) : '-') +
+      fieldPair('Jenis Kelamin', p.jenis_kelamin) + fieldPair('Agama', p.agama) + fieldPair('Kewarganegaraan', p.kewarganegaraan) +
+      fieldPair('Email', p.email) + fieldPair('No. HP', p.nomor_hp) + fieldPair('WA Siswa', p.nomor_wa_siswa) + fieldPair('WA Orang Tua', p.nomor_wa_orangtua) +
+      fieldPair('WA Terverifikasi', p.wa_terverifikasi ? 'Ya' : 'Belum') + '</div>';
+
     html += '<div class="section-sub">Alamat</div><div class="detail-grid">' +
-      fieldPair('Alamat', p.alamat) + fieldPair('RT/RW', (p.rt || '-') + ' / ' + (p.rw || '-')) +
-      fieldPair('Desa/Kelurahan', p.desa_kelurahan) + fieldPair('Kecamatan', p.kecamatan) +
-      fieldPair('Kabupaten/Kota', p.kabupaten_kota) + fieldPair('Provinsi', p.provinsi) +
-      fieldPair('Kode Pos', p.kode_pos) + '</div>';
-      
+      fieldPair('Alamat', p.alamat) + fieldPair('RT/RW', (p.rt || '-') + ' / ' + (p.rw || '-')) + fieldPair('Desa/Kelurahan', p.desa_kelurahan) +
+      fieldPair('Kecamatan', p.kecamatan) + fieldPair('Kabupaten/Kota', p.kabupaten_kota) + fieldPair('Provinsi', p.provinsi) + fieldPair('Kode Pos', p.kode_pos) + '</div>';
+
     html += '<div class="section-sub">Sekolah Asal</div><div class="detail-grid">' +
-      fieldPair('Sekolah', p.sekolah_asal) + fieldPair('NPSN', p.npsn_asal) +
-      fieldPair('Tahun Lulus', p.tahun_lulus) + fieldPair('No. Ijazah', p.nomor_ijazah) + '</div>';
-      
+      fieldPair('Sekolah', p.sekolah_asal) + fieldPair('NPSN', p.npsn_asal) + fieldPair('Tahun Lulus', p.tahun_lulus) + fieldPair('No. Ijazah', p.nomor_ijazah) + '</div>';
+
     html += '<div class="section-sub">Pilihan Konsentrasi</div><div class="detail-grid">' +
-      fieldPair('Pilihan 1', namaKonsentrasi(p.konsentrasi_1)) +
-      fieldPair('Pilihan 2', namaKonsentrasi(p.konsentrasi_2)) + '</div>';
-      
+      fieldPair('Pilihan 1', namaKonsentrasi(p.konsentrasi_1)) + fieldPair('Pilihan 2', namaKonsentrasi(p.konsentrasi_2)) + '</div>';
+
     html += '<div class="section-sub">Data Keluarga</div>';
-    var k = d.keluarga;
-    if (k && (k.nama_ayah || k.nama_ibu)) {
-      html += '<div class="detail-grid">' +
-        fieldPair('Nama Ayah', k.nama_ayah) + fieldPair('Nama Ibu', k.nama_ibu) +
-        fieldPair('Nomor KK', k.nomor_kk) + fieldPair('No. HP Orang Tua', k.nomor_hp_ortu) +
-        fieldPair('Pekerjaan Ayah', labelPekerjaan(k.pekerjaan_ayah)) +
-        fieldPair('Pekerjaan Ibu', labelPekerjaan(k.pekerjaan_ibu)) +
-        fieldPair('Penghasilan Ayah', labelPenghasilan(k.penghasilan_ayah)) +
-        fieldPair('Penghasilan Ibu', labelPenghasilan(k.penghasilan_ibu)) +
-        fieldPair('Status Orang Tua', labelStatusOrtu(k.status_yatim)) +
-        fieldPair('Alamat Orang Tua', k.alamat_ortu) + '</div>';
-    } else {
-      html += '<div class="empty" style="padding:16px;">Belum ada data keluarga.</div>';
-    }
-    
+    if (d.keluarga && d.keluarga.length) {
+      html += '<div class="table-wrap"><table class="sub-table"><thead><tr><th>Hubungan</th><th>Nama</th><th>NIK</th><th>Tahun Lahir</th><th>Pendidikan</th><th>Pekerjaan</th><th>Penghasilan</th><th>No. HP</th></tr></thead><tbody>';
+      d.keluarga.forEach(function (k) {
+        html += '<tr><td>' + Utils.escapeHtml(k.hubungan) + '</td><td>' + Utils.escapeHtml(k.nama) + '</td><td>' + Utils.escapeHtml(k.nik) + '</td><td>' + Utils.escapeHtml(k.tahun_lahir) + '</td><td>' + Utils.escapeHtml(k.pendidikan) + '</td><td>' + Utils.escapeHtml(k.pekerjaan) + '</td><td>' + Utils.escapeHtml(k.penghasilan) + '</td><td>' + Utils.escapeHtml(k.nomor_hp) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    } else { html += '<div class="empty" style="padding:16px;">Belum ada data keluarga.</div>'; }
+
     html += '<div class="section-sub">Dokumen</div>';
     if (d.dokumen && d.dokumen.length) {
       html += '<div class="doc-list">';
       d.dokumen.forEach(function (doc) {
         var url = doc.drive_file_id ? 'https://drive.google.com/file/d/' + doc.drive_file_id + '/view' : '';
-        var statusClass = doc.status_verifikasi === 'VALID' ? 'doc-ok' : 'doc-wait';
-        html += '<div class="doc-item">' +
-          '<div class="doc-type">' + labelJenisDokumen(doc.jenis_dokumen) + '</div>' +
-          '<div class="doc-meta">Status: <span class="' + statusClass + '">' + Utils.escapeHtml(doc.status_verifikasi || '-') + '</span></div>' +
-          (doc.nama_file ? '<div class="doc-name">' + Utils.escapeHtml(doc.nama_file) + '</div>' : '') +
-          '<div class="doc-meta">' + (doc.ukuran_byte ? Math.round(doc.ukuran_byte / 1024) + ' KB' : '-') + '</div>' +
-          (url ? '<a href="' + url + '" target="_blank" rel="noopener">📎 Buka di Drive</a>' : '') +
-        '</div>';
+        html += '<div class="doc-item"><div class="doc-type">' + Utils.escapeHtml(doc.jenis_dokumen) + '</div><div class="doc-meta">' + Utils.escapeHtml(doc.nama_file || '-') + '</div><div class="doc-meta">Status: ' + Utils.escapeHtml(doc.status_verifikasi || '-') + '</div>' + (url ? '<a href="' + url + '" target="_blank" rel="noopener">Lihat file →</a>' : '') + '</div>';
       });
       html += '</div>';
-    } else {
-      html += '<div class="empty" style="padding:16px;">Belum ada dokumen.</div>';
-    }
-    
-    // TOMBOL VERIFIKASI (Muncul untuk ADMIN & PENDAFTARAN)
-    if (role === 'ADMIN' || role === 'PENDAFTARAN' || role === 'PENDAFTAR') {
-      html += '<div class="section-sub">Aksi Verifikasi</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+    } else { html += '<div class="empty" style="padding:16px;">Belum ada dokumen.</div>'; }
+
+    if (role === 'ADMIN') {
+      html += '<div class="section-sub">Verifikasi</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<label style="font-size:0.85rem;color:#6b7280;">Catatan (opsional):</label>' +
-          '<input type="text" id="catatan" placeholder="Catatan perbaikan" ' +
-            'style="flex:1;min-width:200px;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-family:inherit;" ' +
-            'value="' + Utils.escapeHtml(p.catatan_perbaikan || '') + '">' +
+          '<input type="text" id="catatan" placeholder="Catatan perbaikan / keterangan" style="flex:1;min-width:200px;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-family:inherit;" value="' + Utils.escapeHtml(p.catatan_perbaikan || '') + '">' +
           '<button class="btn btn-success btn-sm" id="btn-verif-valid">✓ Terverifikasi</button>' +
           '<button class="btn btn-warn btn-sm" id="btn-verif-perbaikan">⚠ Perlu Perbaikan</button>' +
-          '<button class="btn btn-danger btn-sm" id="btn-verif-batal">✕ Batalkan</button>' +
-        '</div>';
+          '<button class="btn btn-danger btn-sm" id="btn-verif-batal">✕ Batalkan</button></div>';
     }
 
     document.getElementById('detail-panel').innerHTML = html;
 
-    var btnPrint = document.getElementById('btn-print-bio');
-    if (btnPrint) { btnPrint.addEventListener('click', function() { printFormulirBiodata(d); }); }
+    // Event Listener Tombol Cetak
+    document.getElementById('btn-cetak-formulir').addEventListener('click', function() {
+      // Buka halaman print.html di tab baru
+      window.open('print.html?id=' + encodeURIComponent(detailId), '_blank');
+    });
 
-    var btnPrintKartu = document.getElementById('btn-print-kartu');
-    if (btnPrintKartu) { btnPrintKartu.addEventListener('click', function() { printKartuBukti(d); }); }
-
-    if (role === 'ADMIN' || role === 'PENDAFTARAN' || role === 'PENDAFTAR') {
+    if (role === 'ADMIN') {
       bindVerif('TERVERIFIKASI', 'btn-verif-valid', 'Status diubah menjadi TERVERIFIKASI');
       bindVerif('PERLU_PERBAIKAN', 'btn-verif-perbaikan', 'Status diubah menjadi PERLU PERBAIKAN');
       bindVerif('DIBATALKAN', 'btn-verif-batal', 'Status diubah menjadi DIBATALKAN');
@@ -572,107 +467,16 @@
       Api.registration.verify(detailId, status, catatan).then(function (res) {
         Utils.hideLoading();
         if (res.success) { Utils.toast(okMsg, 'success'); renderDetail(); }
-        else Utils.toast('Gagal: ' + res.message, 'error');
+        else { Utils.toast('Gagal: ' + res.message, 'error'); }
       }).catch(function (err) {
         Utils.hideLoading(); Utils.toast('Error: ' + err.message, 'error');
       });
     });
   }
 
-  // ============================================================
-  // FUNGSI CETAK BIODATA & KARTU (Ringkasan agar file tidak kepanjangan)
-  // ============================================================
-  function printFormulirBiodata(d) {
-    // (Logika cetak biodata Anda, sama seperti sebelumnya)
-    var p = d.pendaftaran;
-    var k = d.keluarga || {};
-    var kons1 = namaKonsentrasi(p.konsentrasi_1);
-    var kons2 = namaKonsentrasi(p.konsentrasi_2);
-    var fotoDoc = (d.dokumen || []).find(function(doc) { return doc.jenis_dokumen === 'FOTO'; });
-    var fotoUrl = fotoDoc && fotoDoc.drive_file_id ? 'https://lh3.googleusercontent.com/d/' + fotoDoc.drive_file_id + '=s500' : '';
-
-    var html = '<div class="form-bio" style="font-family:\'Times New Roman\', serif;">' +
-      '<div style="text-align:center; margin-bottom:5mm;">' +
-        '<img src="kop-surat.png" style="width:100%; max-height:30mm; object-fit:contain;" onerror="this.src=\'logo.png\'; this.style.width=\'22mm\'; this.style.height=\'22mm\';">' +
-      '</div>' +
-      '<div style="text-align:center; margin-bottom:5mm;">' +
-        '<h3 style="margin:0; text-decoration:underline; font-size:14pt;">FORMULIR PENDAFTARAN MURID BARU</h3>' +
-        '<p style="margin:2mm 0 0 0;">Tahun Pelajaran 2027/2028</p>' +
-      '</div>' +
-      '<div style="display:flex; gap:8mm;">' +
-        '<div style="width:4cm; text-align:center;">' +
-          '<div style="font-size:12pt; font-weight:bold; margin-bottom:2mm;">' + Utils.escapeHtml(p.nomor_pendaftaran || '-') + '</div>' +
-          (fotoUrl ? '<img src="' + fotoUrl + '" style="width:4cm; height:5.5cm; object-fit:cover; border:1px solid #000;">' : '<div style="width:4cm; height:5.5cm; border:1px solid #000; display:flex; align-items:center; justify-content:center; font-size:10pt;">FOTO</div>') +
-        '</div>' +
-        '<div style="flex:1;">' +
-          '<h4 style="margin:0 0 2mm 0;">A. DATA PRIBADI</h4>' +
-          '<table style="width:100%; border-collapse:collapse; font-size:11pt; margin-bottom:4mm;">' +
-            '<tr><td style="width:35mm; padding:1mm;">Nama Lengkap</td><td>: ' + Utils.escapeHtml(p.nama_lengkap) + '</td></tr>' +
-            '<tr><td style="padding:1mm;">NISN</td><td>: ' + Utils.escapeHtml(p.nisn || '-') + '</td></tr>' +
-            '<tr><td style="padding:1mm;">Tempat, Tgl Lahir</td><td>: ' + Utils.escapeHtml(p.tempat_lahir || '-') + ', ' + (p.tanggal_lahir ? Utils.formatTanggal(p.tanggal_lahir) : '-') + '</td></tr>' +
-            '<tr><td style="padding:1mm;">Jenis Kelamin</td><td>: ' + (p.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan') + '</td></tr>' +
-            '<tr><td style="padding:1mm;">Sekolah Asal</td><td>: ' + Utils.escapeHtml(p.sekolah_asal || '-') + '</td></tr>' +
-          '</table>' +
-        '</div>' +
-      '</div>' +
-      '<h4 style="margin:0 0 2mm 0;">B. DATA ORANG TUA / WALI</h4>' +
-      '<table style="width:100%; border-collapse:collapse; font-size:11pt; margin-bottom:4mm;">' +
-        '<tr><td style="width:35mm; padding:1mm;">Nama Ayah</td><td>: ' + Utils.escapeHtml(k.nama_ayah || '-') + '</td></tr>' +
-        '<tr><td style="padding:1mm;">Nama Ibu</td><td>: ' + Utils.escapeHtml(k.nama_ibu || '-') + '</td></tr>' +
-        '<tr><td style="padding:1mm;">No. HP Ortu</td><td>: ' + Utils.escapeHtml(k.nomor_hp_ortu || '-') + '</td></tr>' +
-      '</table>' +
-      '<h4 style="margin:0 0 2mm 0;">C. PILIHAN KONSENTRASI</h4>' +
-      '<table style="width:100%; border-collapse:collapse; font-size:11pt; margin-bottom:4mm;">' +
-        '<tr><td style="width:35mm; padding:1mm;">Pilihan 1</td><td>: ' + Utils.escapeHtml(kons1) + '</td></tr>' +
-        '<tr><td style="padding:1mm;">Pilihan 2</td><td>: ' + Utils.escapeHtml(kons2) + '</td></tr>' +
-      '</table>' +
-      '<div style="display:flex; justify-content:space-between; margin-top:15mm; text-align:center;">' +
-        '<div style="width:60mm;">Calon Murid,<br><br><br><br><strong style="text-decoration:underline;">' + Utils.escapeHtml(p.nama_lengkap) + '</strong></div>' +
-        '<div style="width:60mm;">Orang Tua / Wali,<br><br><br><br><strong style="text-decoration:underline;">' + Utils.escapeHtml(k.nama_ayah || k.nama_ibu || '.................') + '</strong></div>' +
-      '</div>' +
-    '</div>';
-    
-    document.getElementById('print-area').innerHTML = html;
-    var style = document.createElement('style'); style.id = 'dyn-style';
-    style.innerHTML = '@media print { @page { size: A4 portrait; margin: 15mm; } }';
-    document.head.appendChild(style);
-    setTimeout(function() { window.print(); setTimeout(function() { var el = document.getElementById('dyn-style'); if (el) el.remove(); }, 1000); }, 300);
-  }
-
-  function printKartuBukti(d) {
-    // (Logika cetak kartu Anda, sama seperti sebelumnya)
-    var p = d.pendaftaran;
-    var kons1 = namaKonsentrasi(p.konsentrasi_1);
-    var fotoDoc = (d.dokumen || []).find(function(doc) { return doc.jenis_dokumen === 'FOTO'; });
-    var fotoUrl = fotoDoc && fotoDoc.drive_file_id ? 'https://lh3.googleusercontent.com/d/' + fotoDoc.drive_file_id + '=s500' : '';
-
-    var html = '<div style="font-family:Arial, sans-serif;">' +
-      '<img src="kop-surat.png" style="width:100%; margin-bottom:5mm;" onerror="this.style.display=\'none\'">' +
-      '<h2 style="text-align:center; color:#1a5490; margin-bottom:5mm;">KARTU BUKTI PENDAFTARAN</h2>' +
-      '<div style="display:flex; gap:6mm;">' +
-        '<div>' + (fotoUrl ? '<img src="' + fotoUrl + '" style="width:3cm; height:4.13cm; object-fit:cover; border:1px solid #ccc;">' : '<div style="width:3cm; height:4.13cm; border:1px solid #ccc; display:flex; align-items:center; justify-content:center; font-size:8pt;">FOTO</div>') + '</div>' +
-        '<div style="flex:1;">' +
-          '<table style="width:100%; border-collapse:collapse; font-size:11pt;">' +
-            '<tr style="border-bottom:1px solid #eee;"><td style="padding:2mm; color:#666;">Nomor Pendaftaran</td><td style="padding:2mm; color:#666;">:</td><td style="padding:2mm; font-weight:bold; color:red;">' + Utils.escapeHtml(p.nomor_pendaftaran) + '</td></tr>' +
-            '<tr style="border-bottom:1px solid #eee;"><td style="padding:2mm; color:#666;">Nama Lengkap</td><td style="padding:2mm; color:#666;">:</td><td style="padding:2mm; font-weight:bold;">' + Utils.escapeHtml(p.nama_lengkap) + '</td></tr>' +
-            '<tr style="border-bottom:1px solid #eee;"><td style="padding:2mm; color:#666;">NISN</td><td style="padding:2mm; color:#666;">:</td><td style="padding:2mm; font-weight:bold;">' + Utils.escapeHtml(p.nisn || '-') + '</td></tr>' +
-            '<tr style="border-bottom:1px solid #eee;"><td style="padding:2mm; color:#666;">Sekolah Asal</td><td style="padding:2mm; color:#666;">:</td><td style="padding:2mm; font-weight:bold;">' + Utils.escapeHtml(p.sekolah_asal || '-') + '</td></tr>' +
-            '<tr style="border-bottom:1px solid #eee;"><td style="padding:2mm; color:#666;">Konsentrasi</td><td style="padding:2mm; color:#666;">:</td><td style="padding:2mm; font-weight:bold;">' + Utils.escapeHtml(kons1) + '</td></tr>' +
-          '</table>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:6mm; padding-top:3mm; border-top:1px solid #ddd; text-align:center; font-size:9pt; color:#666;">Kartu ini adalah bukti sah pendaftaran.</div>' +
-    '</div>';
-    
-    document.getElementById('print-area').innerHTML = html;
-    var style = document.createElement('style'); style.id = 'dyn-style';
-    style.innerHTML = '@media print { @page { size: A5 landscape; margin: 10mm; } }';
-    document.head.appendChild(style);
-    setTimeout(function() { window.print(); setTimeout(function() { var el = document.getElementById('dyn-style'); if (el) el.remove(); }, 1000); }, 300);
-  }
-
   if (mode === 'detail') renderDetail();
   else renderList();
+
 })();
 </script>
 </body>
