@@ -34,13 +34,6 @@
   
   .section-title { font-weight: bold; margin-top: 15px; margin-bottom: 5px; background: #eee; padding: 4px 8px; font-size: 14px; }
   
-  /* TANDA TANGAN */
-  .signature-date { text-align: right; margin-bottom: 10px; font-size: 14px; padding-right: 10%; }
-  .signature-box { display: flex; justify-content: space-between; text-align: center; font-size: 14px; page-break-inside: avoid; }
-  .signature-item { width: 40%; }
-  .signature-space { height: 70px; }
-  .signature-name { font-weight: bold; text-decoration: underline; margin: 0; }
-
   /* TOMBOL KONTROL (SEMBUNYI SAAT CETAK) */
   .controls { position: fixed; top: 20px; right: 20px; z-index: 100; }
   .btn { padding: 10px 20px; font-family: sans-serif; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: 10px; }
@@ -94,31 +87,32 @@
       var d = res.data;
       var p = d.pendaftaran;
       
-      // 2. Ambil Data Konsentrasi untuk mapping Kode -> Nama
+      // 2. Ambil Data Master Konsentrasi (Untuk menerjemahkan K02 -> Nama Jurusan)
       Api.settings.listKonsentrasi().then(function(setRes) {
         
         var namaKons1 = p.konsentrasi_1 || '-';
         var namaKons2 = p.konsentrasi_2 || '-';
         
-        // Jika data konsentrasi berhasil diambil, cocokkan kodenya
         if (setRes && setRes.success && setRes.data && setRes.data.konsentrasi) {
           var listKons = setRes.data.konsentrasi;
+          var idKons1 = String(p.konsentrasi_1 || '').toUpperCase().trim();
+          var idKons2 = String(p.konsentrasi_2 || '').toUpperCase().trim();
           
           for (var i = 0; i < listKons.length; i++) {
-            if (listKons[i].konsentrasi_id === p.konsentrasi_1) {
+            var dbId = String(listKons[i].konsentrasi_id || '').toUpperCase().trim();
+            if (dbId === idKons1) {
               namaKons1 = listKons[i].nama_konsentrasi;
             }
-            if (listKons[i].konsentrasi_id === p.konsentrasi_2) {
+            if (dbId === idKons2) {
               namaKons2 = listKons[i].nama_konsentrasi;
             }
           }
         }
 
-        // Tampilkan HTML setelah nama konsentrasi didapat
         renderHtml(p, d, namaKons1, namaKons2);
         
       }).catch(function(err) {
-        // Jika gagal ambil data konsentrasi, tetap render pakai kode aslinya
+        // Jika gagal ambil master konsentrasi, tetap tampilkan kode aslinya
         renderHtml(p, d, p.konsentrasi_1 || '-', p.konsentrasi_2 || '-');
       });
 
@@ -126,27 +120,14 @@
       document.getElementById('print-content').innerHTML = '<h2 style="color:red; text-align:center;">Error API: ' + err.message + '</h2>';
     });
 
-    // Fungsi untuk merender HTML
+    // 3. Fungsi Render HTML
     function renderHtml(p, d, namaKons1, namaKons2) {
       
-      // URL Foto
-      var fotoUrl = '';
-      if (p.foto_file_id) {
-        fotoUrl = 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500';
-      }
-      var fotoHtml = 'FOTO 3x4';
-      if (fotoUrl) {
-        fotoHtml = '<img src="' + fotoUrl + '" alt="Foto">';
-      }
+      var fotoUrl = p.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + p.foto_file_id + '&sz=w500' : '';
+      var fotoHtml = fotoUrl ? '<img src="' + fotoUrl + '" alt="Foto">' : 'FOTO 3x4';
 
       // Logika Data Orang Tua
-      var ayahNama = '-';
-      var ibuNama = '-';
-      var ortuHp = '-';
-      var ayahKerja = '-';
-      var ibuKerja = '-';
-      var ayahGaji = '-';
-      var ibuGaji = '-';
+      var ayahNama = '-', ibuNama = '-', ortuHp = '-', ayahKerja = '-', ibuKerja = '-', ayahGaji = '-', ibuGaji = '-';
 
       if (d.keluarga) {
         if (Array.isArray(d.keluarga)) {
@@ -154,32 +135,19 @@
             var k = d.keluarga[i];
             var hub = String(k.hubungan || '').toUpperCase();
             if (hub === 'AYAH') {
-              ayahNama = k.nama || '-';
-              ayahKerja = k.pekerjaan || '-';
-              ayahGaji = k.penghasilan || '-';
-              ortuHp = k.nomor_hp || '-';
+              ayahNama = k.nama || '-'; ayahKerja = k.pekerjaan || '-'; ayahGaji = k.penghasilan || '-'; ortuHp = k.nomor_hp || '-';
             }
             if (hub === 'IBU') {
-              ibuNama = k.nama || '-';
-              ibuKerja = k.pekerjaan || '-';
-              ibuGaji = k.penghasilan || '-';
+              ibuNama = k.nama || '-'; ibuKerja = k.pekerjaan || '-'; ibuGaji = k.penghasilan || '-';
             }
           }
         } else if (typeof d.keluarga === 'object') {
-          ayahNama = d.keluarga.nama_ayah || '-';
-          ibuNama = d.keluarga.nama_ibu || '-';
-          ortuHp = d.keluarga.nomor_hp_ortu || '-';
-          ayahKerja = d.keluarga.pekerjaan_ayah || '-';
-          ibuKerja = d.keluarga.pekerjaan_ibu || '-';
-          ayahGaji = d.keluarga.penghasilan_ayah || '-';
-          ibuGaji = d.keluarga.penghasilan_ibu || '-';
+          ayahNama = d.keluarga.nama_ayah || '-'; ibuNama = d.keluarga.nama_ibu || '-'; ortuHp = d.keluarga.nomor_hp_ortu || '-';
+          ayahKerja = d.keluarga.pekerjaan_ayah || '-'; ibuKerja = d.keluarga.pekerjaan_ibu || '-'; ayahGaji = d.keluarga.penghasilan_ayah || '-'; ibuGaji = d.keluarga.penghasilan_ibu || '-';
         }
       }
 
-      // Tanggal cetak (Hari ini)
       var tglCetak = Utils.formatTanggal(new Date().toISOString());
-      
-      // Teks Pilihan Konsentrasi
       var teksKonsentrasi = '1. ' + Utils.escapeHtml(namaKons1);
       if (namaKons2 && namaKons2 !== '-') {
           teksKonsentrasi += '<br>2. ' + Utils.escapeHtml(namaKons2);
@@ -236,27 +204,28 @@
       html += '  <tr><td class="label">Penghasilan Ayah / Ibu</td><td class="separator">:</td><td>' + Utils.escapeHtml(ayahGaji) + ' / ' + Utils.escapeHtml(ibuGaji) + '</td></tr>';
       html += '</table>';
 
-      // Tanda Tangan (Tanggal dipindah ke ATAS agar nama sejajar)
-      html += '<div class="signature-date">Surakarta, ' + tglCetak + '</div>';
-      
-      html += '<div class="signature-box">';
-      html += '  <div class="signature-item">';
-      html += '    <p>Calon Murid,</p>';
-      html += '    <div class="signature-space"></div>';
-      html += '    <p class="signature-name">' + Utils.escapeHtml(p.nama_lengkap || '-') + '</p>';
-      html += '  </div>';
-      html += '  <div class="signature-item">';
-      html += '    <p>Orang Tua / Wali,</p>';
-      html += '    <div class="signature-space"></div>';
-      html += '    <p class="signature-name">' + Utils.escapeHtml(ayahNama !== '-' ? ayahNama : ibuNama) + '</p>';
-      html += '  </div>';
-      html += '</div>';
+      // --- BAGIAN TANDA TANGAN (MENGGUNAKAN TABEL AGAR 100% SEJAJAR) ---
+      html += '<table style="width: 100%; margin-top: 40px; border-collapse: collapse; font-size: 14px;">';
+      html += '  <tr>';
+      html += '    <td style="width: 50%; text-align: center;"></td>';
+      html += '    <td style="width: 50%; text-align: center; padding-bottom: 10px;">Surakarta, ' + tglCetak + '</td>';
+      html += '  </tr>';
+      html += '  <tr>';
+      html += '    <td style="text-align: center;">Calon Murid,</td>';
+      html += '    <td style="text-align: center;">Orang Tua / Wali,</td>';
+      html += '  </tr>';
+      html += '  <tr>';
+      html += '    <td style="height: 70px;"></td>'; // Spasi kosong untuk tanda tangan
+      html += '    <td></td>';
+      html += '  </tr>';
+      html += '  <tr>';
+      html += '    <td style="text-align: center; font-weight: bold; text-decoration: underline;">' + Utils.escapeHtml(p.nama_lengkap || '-') + '</td>';
+      html += '    <td style="text-align: center; font-weight: bold; text-decoration: underline;">' + Utils.escapeHtml(ayahNama !== '-' ? ayahNama : ibuNama) + '</td>';
+      html += '  </tr>';
+      html += '</table>';
 
       // Tampilkan
       document.getElementById('print-content').innerHTML = html;
-      
-      // Auto-print dimatikan sementara agar bisa dicek dulu
-      // setTimeout(function() { window.print(); }, 1000);
     }
 
   } catch (error) {
